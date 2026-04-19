@@ -12,7 +12,19 @@ insert into orders (customername, orderdate, totalamount, status) values
 ('khách hàng vãng lai', '2023-02-15', 1200000, 'canceled'),
 ('trần thị b', '2023-05-20', 300000, 'canceled'),
 ('lê văn c', '2024-01-05', 850000, 'completed');
+/* cách 1:
+DELETE FROM orders
+WHERE status = 'canceled';
 
+DELETE FROM orders
+WHERE status = 'canceled'
+AND orderdate < '2024-01-01';
+
+Hard Delete: Nhanh, nhẹ nhưng mất dữ liệu, không lưu lại
+Soft Delete: Chậm hơn chút nhưng an toàn và vẫn có thể khôi phục
+*/
+
+-- cách 2:
 update orders
 set isdeleted = 1
 where status = 'canceled';
